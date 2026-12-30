@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AztecaTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorPrimary">#00B755</item>
+        <item name="android:colorAccent">#FCD806</item>
+    </style>
+</resources>

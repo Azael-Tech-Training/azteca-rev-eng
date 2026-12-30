@@ -1,0 +1,20 @@
+{
+  "name": "TV Azteca En Vivo",
+  "short_name": "Azteca En Vivo",
+  "description": "Televisión en vivo, guía EPG 24h y programación bajo demanda de TV Azteca — optimizado para Web y Android TV.",
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#05051e",
+  "theme_color": "#00b755",
+  "lang": "es-MX",
+  "categories": ["entertainment", "video", "tv"],
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

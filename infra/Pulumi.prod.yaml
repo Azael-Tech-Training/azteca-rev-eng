@@ -1,0 +1,10 @@
+encryptionsalt: v1:as3jrmJcIeY=:v1:F4sdAhMUE0yb/wt6:YL2HFGOOYtwL5IBoNWnYprMYuDiIiQ==
+config:
+  azteca-infra:serverUuid: ty1t7svo5wcrak9zwhqumrmh
+  azteca-infra:domain: http://azteca.alacranium.com
+  azteca-infra:dockerImage: ghcr.io/azael-tech-training/azteca-rev-eng
+  azteca-infra:imageTag: latest
+  azteca-infra:memoryLimit: 128m
+  azteca-infra:umamiWebsiteId: 24216bba-461d-4745-8cca-31a932d54cdf
+  azteca-infra:deployRevision: initial
+  azteca-infra:triggerDeploy: "true"

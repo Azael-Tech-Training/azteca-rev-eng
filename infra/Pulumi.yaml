@@ -1,0 +1,12 @@
+name: azteca-infra
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+description: Coolify infrastructure as code for TV Azteca En Vivo (Go + Datastar + Android TV BFF)
+packages:
+  coolify:
+    source: terraform-provider
+    version: 1.5.1
+    parameters:
+      - coolify-terraform/coolify

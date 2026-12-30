@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Azteca En Vivo — Live vs Go + Datastar Benchmark Comparison</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, system-ui, sans-serif);
+    color: var(--foreground, #f5f5f7);
+    line-height: 1.45;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .panel {
+    background: var(--card, #18181f);
+    border: 1px solid var(--border, #2c2c38);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground, #a1a1aa);
+    margin-bottom: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--card, #18181f);
+    border: 1px solid var(--border, #2c2c38);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-foreground, #a1a1aa);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 4px 0 2px;
+    color: var(--success, #22c55e);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, #a1a1aa);
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--muted-foreground, #a1a1aa);
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .dot-live { background: var(--destructive, #ef4444); }
+  .dot-new { background: var(--success, #22c55e); }
+  .bar-group {
+    margin-bottom: 11px;
+  }
+  .bar-group:last-child { margin-bottom: 0; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .bar-label { font-weight: 600; }
+  .bar-nums { font-variant-numeric: tabular-nums; color: var(--muted-foreground, #a1a1aa); }
+  .bar-nums strong { color: var(--success, #22c55e); }
+  .track {
+    height: 9px;
+    background: var(--secondary, #262632);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .fill { height: 100%; border-radius: 999px; }
+  .fill-live { background: var(--destructive, #ef4444); }
+  .fill-new { background: var(--success, #22c55e); }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .score-box {
+    background: var(--secondary, #23232f);
+    border-radius: 8px;
+    padding: 10px 6px;
+  }
+  .score-cat {
+    font-size: 11px;
+    color: var(--muted-foreground, #a1a1aa);
+    margin-bottom: 6px;
+  }
+  .score-pair {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .s-old { font-size: 13px; color: var(--destructive, #ef4444); text-decoration: line-through; opacity: 0.9; }
+  .s-new { font-size: 19px; font-weight: 800; color: var(--success, #22c55e); }
+  .footnote {
+    font-size: 11px;
+    color: var(--muted-foreground, #a1a1aa);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Mobile 4G Perf</div>
+      <div class="kpi-val">31 → 100</div>
+      <div class="kpi-sub">Home (+69 pts Lighthouse)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Mobile 4G LCP</div>
+      <div class="kpi-val">17.7× faster</div>
+      <div class="kpi-sub">13,286 ms → 751 ms</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">JS Payload</div>
+      <div class="kpi-val">-99.6%</div>
+      <div class="kpi-sub">9,855 KB → 39 KB decoded</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Main-Thread TBT</div>
+      <div class="kpi-val">953 → 0 ms</div>
+      <div class="kpi-sub">Zero jank for Android TV</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Lighthouse Scores — Home (Mobile 4G)</div>
+      <div class="score-grid">
+        <div class="score-box"><div class="score-cat">Perf</div><div class="score-pair"><span class="s-old">31</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">A11y</div><div class="score-pair"><span class="s-old">87</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">Best Pr.</div><div class="score-pair"><span class="s-old">73</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">SEO</div><div class="score-pair"><span class="s-old">100</span><span class="s-new">100</span></div></div>
+      </div>
+      <div class="panel-title" style="margin-top:14px;">Lighthouse Scores — EPG Guide (Mobile 4G)</div>
+      <div class="score-grid">
+        <div class="score-box"><div class="score-cat">Perf</div><div class="score-pair"><span class="s-old">54</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">A11y</div><div class="score-pair"><span class="s-old">92</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">Best Pr.</div><div class="score-pair"><span class="s-old">77</span><span class="s-new">100</span></div></div>
+        <div class="score-box"><div class="score-cat">SEO</div><div class="score-pair"><span class="s-old">100</span><span class="s-new">100</span></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Mobile 4G Core Web Vitals (Lower is Better)</div>
+      <div class="legend">
+        <span><span class="dot dot-live"></span>Live envivo.tvazteca.com</span>
+        <span><span class="dot dot-new"></span>Go + Datastar Prototype</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-head"><span class="bar-label">Home LCP</span><span class="bar-nums">13,286 ms → <strong>751 ms</strong></span></div>
+        <div class="track"><div class="fill fill-live" style="width:84%;"></div></div>
+        <div class="track"><div class="fill fill-new" style="width:4.8%;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-head"><span class="bar-label">EPG LCP</span><span class="bar-nums">15,764 ms → <strong>753 ms</strong></span></div>
+        <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+        <div class="track"><div class="fill fill-new" style="width:4.8%;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-head"><span class="bar-label">Home Speed Index</span><span class="bar-nums">16,431 ms → <strong>751 ms</strong></span></div>
+        <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+        <div class="track"><div class="fill fill-new" style="width:4.6%;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-head"><span class="bar-label">Home TTI</span><span class="bar-nums">38,605 ms → <strong>751 ms</strong></span></div>
+        <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+        <div class="track"><div class="fill fill-new" style="width:2%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Payload, Network &amp; Android TV Readiness (Home Desktop)</div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Decoded JavaScript</span><span class="bar-nums">9,855 KB (251 files) → <strong>39 KB (2 files)</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:1%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Total HTTP Requests</span><span class="bar-nums">446 reqs → <strong>68 reqs (-85%)</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:15.2%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Third-Party Domains</span><span class="bar-nums">41 domains → <strong>3 domains (-93%)</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:7.3%;"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Web Fonts (.ttf)</span><span class="bar-nums">496 KB → <strong>0 KB (system stack)</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:0%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Undersized TV Targets (&lt;44px)</span><span class="bar-nums">69 targets → <strong>0 targets</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:0%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-head"><span class="bar-label">Third-Party Cookies</span><span class="bar-nums">17 cookies → <strong>0 cookies</strong></span></div>
+          <div class="track"><div class="fill fill-live" style="width:100%;"></div></div>
+          <div class="track"><div class="fill fill-new" style="width:0%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Source: Google Lighthouse CLI (Desktop &amp; Mobile 4G, mainDocumentUrl === requestedUrl verified). Production CDN deployment adds ~50–100 ms TTFB to local Go server timings.</p>
+  </div>
+</body>
+</html>

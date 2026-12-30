@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Midnight Indigo TV Banner Background -->
+    <path
+        android:fillColor="#05051E"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Royal Purple Accent Band -->
+    <path
+        android:fillColor="#332256"
+        android:pathData="M0,0h130l-35,180h-95z" />
+    <!-- Emblem Mark -->
+    <path
+        android:fillColor="#00B755"
+        android:pathData="M34,118L60,64l16,28 12,-20 16,46H34z" />
+    <path
+        android:fillColor="#FCD806"
+        android:pathData="M94,58a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <!-- Live Pill Accent -->
+    <path
+        android:fillColor="#E52935"
+        android:pathData="M148,74h62a10,10 0 0,1 10,10v4a10,10 0 0,1 -10,10h-62a10,10 0 0,1 -10,-10v-4a10,10 0 0,1 10,-10z" />
+    <path
+        android:fillColor="#00B755"
+        android:pathData="M148,112h136a4,4 0 0,1 4,4v4a4,4 0 0,1 -4,4h-136a4,4 0 0,1 -4,-4v-4a4,4 0 0,1 4,-4z" />
+    <path
+        android:fillColor="#FCD806"
+        android:pathData="M148,132h88a4,4 0 0,1 4,4v4a4,4 0 0,1 -4,4h-88a4,4 0 0,1 -4,-4v-4a4,4 0 0,1 4,-4z" />
+</vector>

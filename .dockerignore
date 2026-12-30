@@ -1,0 +1,8 @@
+.git
+.github
+bin/
+benchmarks/
+docs/
+infra/
+*.md
+.DS_Store

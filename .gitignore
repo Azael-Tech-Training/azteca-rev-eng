@@ -1,0 +1,22 @@
+bin/
+.DS_Store
+*.log
+
+# Benchmarks heavy artifacts / deps
+benchmarks/node_modules/
+benchmarks/live-*.json
+benchmarks/local-*.json
+benchmarks/cdp-probe.json
+
+# Pulumi generated SDK & local state
+infra/node_modules/
+infra/bin/
+infra/.pulumi/
+infra/sdks/
+
+# Android TV build artifacts
+android-tv/.gradle/
+android-tv/build/
+android-tv/app/build/
+android-tv/local.properties
+android-tv/.idea/

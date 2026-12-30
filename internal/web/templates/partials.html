@@ -1,0 +1,349 @@
+{{define "live_stage"}}
+<section id="live-stage" class="live-stage" aria-label="Reproductor en vivo">
+  <div class="player-frame">
+    {{if .Playing}}
+      <video
+        id="live-video-el"
+        class="player-video"
+        controls
+        autoplay
+        playsinline
+        poster="{{.Channel.PreviewThumb}}"
+        aria-label="Transmisión en vivo de {{.Channel.Name}}">
+      </video>
+    {{else}}
+      {{if .Channel.PreviewThumb}}
+      <img
+        class="player-poster"
+        src="{{.Channel.PreviewThumb}}"
+        alt="Vista previa en vivo de {{.Channel.Name}}"
+        width="640"
+        height="360"
+        fetchpriority="high">
+      {{else}}
+      <div class="player-poster" style="background: radial-gradient(circle at 50% 45%, oklch(0.32 0.11 294 / 0.85), oklch(0.09 0.035 280) 72%);" aria-hidden="true"></div>
+      {{end}}
+      <div class="player-scrim">
+        <div class="player-top-badges">
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>En vivo</span>
+          <span class="hls-badge">HLS Adaptativo · 720p</span>
+        </div>
+        <button
+          type="button"
+          class="player-play-center"
+          data-on:click="@get('/sse/player/live/{{.Channel.ID}}')">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="22" height="22">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Reproducir {{.Channel.Name}}</span>
+        </button>
+        <div class="stage-meta">
+          <span>{{if .NowPlaying}}{{.NowPlaying.TimeLabel}}{{else}}Transmisión 24/7{{end}}</span>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <div class="stage-info">
+    <div>
+      <div class="stage-channel-head">
+        {{if .Channel.Logo}}
+        <div class="channel-logo-box">
+          <img src="{{.Channel.Logo}}" alt="" width="48" height="48">
+        </div>
+        {{end}}
+        <div>
+          <p class="stage-kicker">{{.Channel.Name}} · Al aire ahora</p>
+          <h2 class="stage-title">{{if .NowPlaying}}{{.NowPlaying.Name}}{{else}}{{.Channel.Name}}{{end}}</h2>
+        </div>
+      </div>
+
+      {{if .NowPlaying}}
+      <div class="stage-meta" style="margin-block-start: 0.65rem;">
+        <time>{{.NowPlaying.TimeLabel}}</time>
+        <span>·</span>
+        <span>{{.NowPlaying.DurationText}}</span>
+        {{if .NowPlaying.DVR}}<span>· DVR disponible</span>{{end}}
+      </div>
+      {{if gt .NowPlaying.ProgressPct 0}}
+      <div class="progress-track" style="margin-block-start: 0.6rem;" role="progressbar" aria-label="Progreso del programa actual" aria-valuenow="{{.NowPlaying.ProgressPct}}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" style="inline-size: {{.NowPlaying.ProgressPct}}%;"></div>
+      </div>
+      {{end}}
+      {{if .NowPlaying.Description}}
+      <p class="stage-desc" style="margin-block-start: 0.65rem;">{{.NowPlaying.Description}}</p>
+      {{end}}
+      {{end}}
+    </div>
+
+    {{if .NextUp}}
+    <div class="up-next-box">
+      <p class="up-next-label">A continuación · {{.NextUp.TimeLabel}}</p>
+      <p><strong>{{.NextUp.Name}}</strong></p>
+    </div>
+    {{end}}
+
+    <div class="stage-actions">
+      {{if not .Playing}}
+      <button type="button" class="btn btn-primary" data-on:click="@get('/sse/player/live/{{.Channel.ID}}')">
+        Ver señal en vivo
+      </button>
+      {{end}}
+      {{if .NowPlaying}}
+      <button type="button" class="btn" data-on:click="@get('/sse/program/{{.Channel.ID}}/{{.NowPlaying.ID}}')">
+        Detalles del programa
+      </button>
+      {{end}}
+      <a class="btn btn-ghost" href="/epg">Guía completa ({{.TotalChannels}} canales)</a>
+    </div>
+  </div>
+</section>
+{{end}}
+
+{{define "channel_strip"}}
+<section aria-labelledby="channels-heading">
+  <div class="section-head">
+    <h2 id="channels-heading" class="section-title">Canales en vivo ({{len .Rows}})</h2>
+    <a class="section-link" href="/epg">Abrir guía EPG 24h →</a>
+  </div>
+  <div class="rail-track" role="region" aria-label="Selector rápido de canales en vivo">
+    {{range .Rows}}
+    <button
+      type="button"
+      class="channel-pill{{if eq .Channel.ID $.ActiveChannelID}} is-active{{end}}"
+      data-channel-id="{{.Channel.ID}}"
+      aria-pressed="{{if eq .Channel.ID $.ActiveChannelID}}true{{else}}false{{end}}"
+      data-on:click="@get('/sse/channel/{{.Channel.ID}}')">
+      {{if .Channel.Logo}}
+      <img class="channel-pill-logo" src="{{.Channel.Logo}}" alt="" width="44" height="44" loading="lazy">
+      {{end}}
+      <span class="channel-pill-meta">
+        <span class="channel-pill-name">{{.Channel.Name}}</span>
+        <span class="channel-pill-now">{{if .NowPlaying}}{{.NowPlaying.Name}}{{else}}En vivo 24/7{{end}}</span>
+      </span>
+    </button>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{define "epg_grid"}}
+<div id="epg-grid-container" class="epg-grid-wrap" role="region" aria-label="Parrilla de programación en vivo">
+  {{if eq (len .Timeline.Rows) 0}}
+  <div style="padding: 2rem; text-align: center;">
+    <p>No se encontraron canales o programas para "{{.Timeline.Query}}".</p>
+  </div>
+  {{else}}
+  <div class="epg-grid">
+    <div class="epg-ruler">
+      <div class="epg-ruler-corner">Canales ({{len .Timeline.Rows}})</div>
+      <div class="epg-ruler-slots">
+        {{range .Timeline.TimeMarkers}}
+        <div class="epg-ruler-mark">{{.}}</div>
+        {{end}}
+      </div>
+    </div>
+
+    {{range .Timeline.Rows}}
+    <div class="epg-row">
+      <button
+        type="button"
+        class="epg-channel-btn"
+        aria-pressed="{{if eq .Channel.ID $.ActiveChannelID}}true{{else}}false{{end}}"
+        data-on:click="@get('/sse/channel/{{.Channel.ID}}')">
+        {{if .Channel.Logo}}
+        <img src="{{.Channel.Logo}}" alt="" width="38" height="38" loading="lazy">
+        {{end}}
+        <span class="epg-channel-name">{{.Channel.Name}}</span>
+      </button>
+
+      <div class="epg-track">
+        {{if $.Timeline.ShowNowLine}}
+        <div class="epg-now-line" style="inset-inline-start: {{printf "%.2f" $.Timeline.NowLinePct}}%;" aria-hidden="true"></div>
+        {{end}}
+        {{range .VisibleSlots}}
+        <button
+          type="button"
+          class="epg-slot{{if .IsLive}} epg-slot--live{{end}}"
+          style="flex: {{printf "%.2f" .WidthPct}} 0 0;"
+          data-on:click="@get('/sse/program/{{.ChannelID}}/{{.ID}}')">
+          <span class="epg-slot-time">{{if .IsLive}}EN VIVO · {{end}}{{.TimeLabel}}</span>
+          <span class="epg-slot-title">{{.Name}}</span>
+        </button>
+        {{end}}
+      </div>
+    </div>
+    {{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}
+
+{{define "program_dialog"}}
+<div id="detail-dialog-content" class="dialog-shell">
+  <div class="dialog-header">
+    <div>
+      <p class="stage-kicker">{{.Channel.Name}}</p>
+      <h2 id="dialog-title" class="section-title">{{.Slot.Name}}</h2>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="document.getElementById('detail-dialog')?.close()">Cerrar</button>
+  </div>
+  <div class="dialog-body">
+    <div class="stage-meta">
+      {{if .Slot.IsLive}}<span class="live-badge"><span class="live-dot" aria-hidden="true"></span>En vivo ahora</span>{{end}}
+      <time>{{.Slot.TimeLabel}}</time>
+      <span>·</span>
+      <span>{{.Slot.DurationText}}</span>
+    </div>
+    {{if .Slot.Description}}
+    <p>{{.Slot.Description}}</p>
+    {{else}}
+    <p>Transmisión oficial en señal abierta digital de {{.Channel.Name}} en TV Azteca En Vivo.</p>
+    {{end}}
+    <div class="up-next-box">
+      <p class="up-next-label">Stream directo para Android TV / ExoPlayer (HLS)</p>
+      <p style="font-size: var(--text-xs); word-break: break-all;">{{.Channel.HLSURL}}</p>
+    </div>
+    <div class="stage-actions" style="margin-block-start: 0.5rem;">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-on:click="document.getElementById('detail-dialog')?.close(); @get('/sse/player/live/{{.Channel.ID}}')">
+        Ver {{.Channel.Name}} en vivo
+      </button>
+      <button type="button" class="btn btn-ghost" onclick="document.getElementById('detail-dialog')?.close()">Volver a la guía</button>
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "vod_dialog"}}
+<div id="detail-dialog-content" class="dialog-shell">
+  <div class="dialog-header">
+    <div>
+      <p class="stage-kicker">{{if .ShowTitle}}{{.ShowTitle}}{{else}}Bajo Demanda (VOD){{end}}</p>
+      <h2 id="dialog-title" class="section-title">{{.Title}}</h2>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="document.getElementById('detail-dialog')?.close()">Cerrar</button>
+  </div>
+  <div class="dialog-body">
+    <div class="player-frame">
+      <video id="vod-video-el" class="player-video" controls autoplay playsinline aria-label="Reproductor de {{.Title}}"></video>
+    </div>
+    <div class="up-next-box">
+      <p class="up-next-label">HLS Adaptativo directo (compatible con Android TV Media3 / ExoPlayer)</p>
+      <p style="font-size: var(--text-xs); word-break: break-all;">{{.HLSURL}}</p>
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "season_episodes"}}
+<div id="episodes-grid" class="card-grid">
+  {{range .Episodes}}
+  <article class="media-card">
+    <div class="media-thumb-wrap">
+      {{if .Image}}
+      <img class="media-thumb" src="{{.Image}}" alt="" width="480" height="270" loading="lazy">
+      {{end}}
+      {{if gt .DurationSec 0}}
+      <span class="media-badge">{{formatDur .DurationSec}}</span>
+      {{end}}
+    </div>
+    <div class="media-body">
+      <h3 class="media-title">
+        <button
+          type="button"
+          class="card-link"
+          style="all: unset; cursor: pointer;"
+          data-on:click="@get('/sse/player/vod/{{.MediaID}}?title={{urlquery .Title}}&show={{urlquery $.Show.Title}}')">
+          {{.Title}}
+        </button>
+      </h3>
+      {{if .Description}}
+      <p class="media-sub">{{.Description}}</p>
+      {{end}}
+    </div>
+  </article>
+  {{else}}
+  <p>No hay episodios disponibles en esta temporada.</p>
+  {{end}}
+</div>
+{{end}}
+
+{{define "search_results"}}
+<div id="search-results">
+  {{if eq .Query ""}}
+  <p style="color: var(--ink-muted);">Escribe un canal, programa o categoría (ej. <strong>Hechos</strong>, <strong>Ventaneando</strong>, <strong>Liga MX</strong>, <strong>Azteca</strong>).</p>
+  {{else}}
+    {{if and (eq (len .Channels) 0) (eq (len .Programs) 0) (eq (len .Shows) 0)}}
+    <p>No encontramos resultados para "<strong>{{.Query}}</strong>".</p>
+    {{else}}
+      {{if gt (len .Channels) 0}}
+      <section aria-labelledby="sr-ch-h" style="margin-block-end: 1.5rem;">
+        <h2 id="sr-ch-h" class="section-title" style="margin-block-end: 0.75rem;">Canales en vivo ({{len .Channels}})</h2>
+        <div class="rail-track">
+          {{range .Channels}}
+          <a class="channel-pill" href="/epg?channel={{.ID}}">
+            {{if .Logo}}<img class="channel-pill-logo" src="{{.Logo}}" alt="" width="44" height="44" loading="lazy">{{end}}
+            <span class="channel-pill-meta">
+              <span class="channel-pill-name">{{.Name}}</span>
+              <span class="channel-pill-now">Ver señal en vivo</span>
+            </span>
+          </a>
+          {{end}}
+        </div>
+      </section>
+      {{end}}
+
+      {{if gt (len .Programs) 0}}
+      <section aria-labelledby="sr-epg-h" style="margin-block-end: 1.5rem;">
+        <h2 id="sr-epg-h" class="section-title" style="margin-block-end: 0.75rem;">En la programación de hoy ({{len .Programs}})</h2>
+        <div class="card-grid">
+          {{range .Programs}}
+          <button type="button" class="epg-slot{{if .IsLive}} epg-slot--live{{end}}" data-on:click="@get('/sse/program/{{.ChannelID}}/{{.ID}}')">
+            <span class="epg-slot-time">{{.ChannelName}} · {{.TimeLabel}}</span>
+            <span class="epg-slot-title">{{.Name}}</span>
+          </button>
+          {{end}}
+        </div>
+      </section>
+      {{end}}
+
+      {{if gt (len .Shows) 0}}
+      <section aria-labelledby="sr-vod-h">
+        <h2 id="sr-vod-h" class="section-title" style="margin-block-end: 0.75rem;">Programas bajo demanda ({{len .Shows}})</h2>
+        <div class="card-grid">
+          {{range .Shows}}
+          <article class="media-card">
+            <div class="media-thumb-wrap">
+              {{if .LandscapeImage}}<img class="media-thumb" src="{{.LandscapeImage}}" alt="" width="480" height="270" loading="lazy">{{end}}
+            </div>
+            <div class="media-body">
+              <h3 class="media-title"><a class="card-link" href="/programa/{{.Slug}}">{{.Title}}</a></h3>
+              {{if gt .SeasonsCount 0}}<p class="media-sub">{{.SeasonsCount}} temporadas</p>{{end}}
+            </div>
+          </article>
+          {{end}}
+        </div>
+      </section>
+      {{end}}
+    {{end}}
+  {{end}}
+</div>
+{{end}}
+
+{{define "upstream_error"}}
+<div id="upstream-alert" class="alert-box" role="alert">
+  <h2>Error al conectar con el upstream en tiempo real</h2>
+  <p>{{.Message}}</p>
+  {{if .UpstreamURL}}<p><strong>URL:</strong> <code>{{.UpstreamURL}}</code></p>{{end}}
+  {{if gt .StatusCode 0}}<p><strong>HTTP:</strong> {{.StatusCode}}</p>{{end}}
+  {{if .WAFBlocked}}
+  <p>Se detectó una redirección o bloqueo WAF/anti-bot. Este servicio no intenta evadir protecciones; configura <code>AZTECA_OTT_BOOTSTRAP_URL</code> o <code>UPSTREAM_AUTH_HEADER</code> hacia un endpoint autorizado.</p>
+  {{end}}
+  <div class="stage-actions">
+    <a class="btn btn-primary" href="?refresh=1">Reintentar conexión</a>
+  </div>
+</div>
+{{end}}

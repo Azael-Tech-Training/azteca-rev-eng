@@ -1,0 +1,244 @@
+{{define "home_page"}}
+<h1 class="sr-only">TV Azteca En Vivo — Canales en vivo, guía de programación y catálogo bajo demanda</h1>
+
+{{template "live_stage" .Stage}}
+
+{{template "channel_strip" .ChannelStrip}}
+
+{{if gt (len .Highlights) 0}}
+<section aria-labelledby="highlights-heading">
+  <div class="section-head">
+    <h2 id="highlights-heading" class="section-title">Lo mejor de la Liga MX</h2>
+  </div>
+  <div class="rail-track">
+    {{range .Highlights}}
+    <article class="media-card">
+      <div class="media-thumb-wrap">
+        {{if .Image}}<img class="media-thumb" src="{{.Image}}" alt="" width="480" height="270" loading="lazy">{{end}}
+        {{if gt .DurationSec 0}}<span class="media-badge">{{formatDur .DurationSec}}</span>{{end}}
+      </div>
+      <div class="media-body">
+        <h3 class="media-title">
+          <button
+            type="button"
+            class="card-link"
+            style="all: unset; cursor: pointer;"
+            data-on:click="@get('/sse/player/vod/{{.MediaID}}?title={{urlquery .Title}}&show={{urlquery .ShowTitle}}')">
+            {{.Title}}
+          </button>
+        </h3>
+        <p class="media-sub">{{if .ShowTitle}}{{.ShowTitle}}{{else}}Azteca Deportes{{end}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{range .Rails}}
+<section aria-labelledby="rail-{{.Slug}}">
+  <div class="section-head">
+    <h2 id="rail-{{.Slug}}" class="section-title">{{.Name}}</h2>
+    <a class="section-link" href="/categoria/{{.Slug}}">Ver todo →</a>
+  </div>
+  <div class="rail-track">
+    {{range .Shows}}
+    <article class="media-card{{if .IsVertical}} media-card--portrait{{end}}">
+      <div class="media-thumb-wrap">
+        {{if and .IsVertical .CoverImage}}
+        <img class="media-thumb" src="{{.CoverImage}}" alt="" width="360" height="480" loading="lazy">
+        {{else if .LandscapeImage}}
+        <img class="media-thumb" src="{{.LandscapeImage}}" alt="" width="480" height="270" loading="lazy">
+        {{end}}
+      </div>
+      <div class="media-body">
+        <h3 class="media-title"><a class="card-link" href="/programa/{{.Slug}}">{{.Title}}</a></h3>
+        <p class="media-sub">{{if gt .SeasonsCount 0}}{{.SeasonsCount}} {{if eq .SeasonsCount 1}}temporada{{else}}temporadas{{end}}{{else}}Disponible gratis{{end}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}
+
+{{define "epg_page"}}
+<div data-signals:dayMode="'{{.Timeline.DayMode}}'" data-signals:offsetHours="{{.Timeline.OffsetHours}}" data-signals:epgQuery="'{{.Timeline.Query}}'" data-signals:activeChannel="'{{.ActiveChannelID}}'">
+  <div class="section-head">
+    <div>
+      <h1 class="section-title" style="font-size: var(--text-2xl);">Guía de Programación En Vivo</h1>
+      <p style="color: var(--ink-muted); font-size: var(--text-sm); margin-block-start: 0.25rem;">
+        {{.Timeline.TotalChannels}} canales en tiempo real · Horario de la Ciudad de México (CST)
+      </p>
+    </div>
+    <a class="btn btn-ghost" href="/epg?refresh=1">Actualizar guía</a>
+  </div>
+
+  {{template "live_stage" .Stage}}
+
+  <section aria-label="Controles de guía de programación" style="margin-block-start: var(--space-md);">
+    <div class="epg-toolbar">
+      <div class="epg-controls" role="group" aria-label="Seleccionar día">
+        <button
+          type="button"
+          class="chip"
+          data-attr:aria-pressed="$dayMode === 'hoy' ? 'true' : 'false'"
+          data-on:click="$dayMode = 'hoy'; $offsetHours = 0; @get('/sse/epg')">
+          Hoy
+        </button>
+        <button
+          type="button"
+          class="chip"
+          data-attr:aria-pressed="$dayMode === 'manana' ? 'true' : 'false'"
+          data-on:click="$dayMode = 'manana'; $offsetHours = 0; @get('/sse/epg')">
+          Mañana
+        </button>
+      </div>
+
+      <div class="epg-controls" role="group" aria-label="Desplazar horario">
+        <button type="button" class="chip" data-on:click="$offsetHours = Math.max(-6, $offsetHours - 2); @get('/sse/epg')">← -2h</button>
+        <button type="button" class="chip" data-on:click="$dayMode = 'hoy'; $offsetHours = 0; @get('/sse/epg')">En vivo ahora</button>
+        <button type="button" class="chip" data-on:click="$offsetHours = Math.min(21, $offsetHours + 2); @get('/sse/epg')">+2h →</button>
+      </div>
+
+      <label class="sr-only" for="epg-filter-input">Filtrar canal o programa</label>
+      <input
+        id="epg-filter-input"
+        type="search"
+        class="search-input"
+        placeholder="Filtrar canal o programa..."
+        data-bind:epgQuery
+        data-on:input__debounce.250ms="@get('/sse/epg')">
+    </div>
+
+    {{template "epg_grid" .EPGView}}
+  </section>
+</div>
+{{end}}
+
+{{define "secciones_page"}}
+<section aria-labelledby="secciones-h1">
+  <div class="section-head">
+    <div>
+      <h1 id="secciones-h1" class="section-title" style="font-size: var(--text-2xl);">Secciones y Categorías</h1>
+      <p style="color: var(--ink-muted); font-size: var(--text-sm); margin-block-start: 0.25rem;">
+        Explora novelas, noticias, deportes, comedia, microdramas y podcasts gratis bajo demanda.
+      </p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    {{range .NavCategories}}
+    <a class="cat-tile" href="/categoria/{{.Slug}}">
+      {{if .Image}}<img src="{{.Image}}" alt="" width="480" height="270" loading="lazy">{{end}}
+      <span class="cat-tile-title">{{.Name}}</span>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{define "categoria_page"}}
+<section aria-labelledby="cat-h1">
+  <div class="section-head">
+    <div>
+      <p class="stage-kicker"><a href="/secciones">← Todas las secciones</a></p>
+      <h1 id="cat-h1" class="section-title" style="font-size: var(--text-2xl); margin-block-start: 0.25rem;">{{.Category.Name}}</h1>
+    </div>
+  </div>
+  <div class="card-grid">
+    {{range .Category.Shows}}
+    <article class="media-card">
+      <div class="media-thumb-wrap">
+        {{if .LandscapeImage}}<img class="media-thumb" src="{{.LandscapeImage}}" alt="" width="480" height="270" loading="lazy">{{end}}
+      </div>
+      <div class="media-body">
+        <h2 class="media-title"><a class="card-link" href="/programa/{{.Slug}}">{{.Title}}</a></h2>
+        <p class="media-sub">{{if gt .SeasonsCount 0}}{{.SeasonsCount}} temporadas{{else}}Bajo demanda{{end}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{define "show_page"}}
+<div data-signals:activeSeason="'{{.Detail.ActiveSeasonID}}'">
+  <section class="show-hero" aria-labelledby="show-h1">
+    <div class="show-hero-media">
+      {{if .Detail.Show.LandscapeImage}}
+      <img src="{{.Detail.Show.LandscapeImage}}" alt="{{.Detail.Show.Title}}" width="960" height="540" fetchpriority="high">
+      {{end}}
+    </div>
+    <div class="stage-info">
+      <div>
+        <p class="stage-kicker"><a href="/secciones">← Catálogo bajo demanda</a></p>
+        <h1 id="show-h1" class="stage-title" style="font-size: var(--text-2xl);">{{.Detail.Show.Title}}</h1>
+        <div class="tag-row" style="margin-block-start: 0.65rem;">
+          {{if .Detail.Show.YearRelease}}<span class="tag-pill">{{.Detail.Show.YearRelease}}</span>{{end}}
+          {{if .Detail.Show.Rating}}<span class="tag-pill">{{.Detail.Show.Rating}}</span>{{end}}
+          {{range .Detail.Show.Categories}}<span class="tag-pill">{{.}}</span>{{end}}
+        </div>
+        {{if .Detail.Show.Description}}
+        <p style="color: var(--ink-muted); margin-block-start: 0.8rem;">{{.Detail.Show.Description}}</p>
+        {{end}}
+      </div>
+      {{if gt (len .Detail.Episodes) 0}}
+      {{with index .Detail.Episodes 0}}
+      <div class="stage-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-on:click="@get('/sse/player/vod/{{.MediaID}}?title={{urlquery .Title}}&show={{urlquery $.Detail.Show.Title}}')">
+          Reproducir último episodio
+        </button>
+      </div>
+      {{end}}
+      {{end}}
+    </div>
+  </section>
+
+  {{if gt (len .Detail.Seasons) 0}}
+  <section aria-labelledby="episodes-heading" style="margin-block-start: var(--space-lg);">
+    <div class="section-head">
+      <h2 id="episodes-heading" class="section-title">Episodios ({{.Detail.TotalEpisodes}})</h2>
+    </div>
+    <div class="epg-controls" style="margin-block-end: var(--space-sm);" role="tablist" aria-label="Temporadas">
+      {{range .Detail.Seasons}}
+      <button
+        type="button"
+        role="tab"
+        class="chip"
+        data-attr:aria-selected="$activeSeason === '{{.ID}}' ? 'true' : 'false'"
+        data-on:click="$activeSeason = '{{.ID}}'; @get('/sse/season/{{$.Detail.Show.Slug}}/{{.ID}}')">
+        {{.Title}} ({{.CountEpisodes}})
+      </button>
+      {{end}}
+    </div>
+    {{template "season_episodes" .Detail}}
+  </section>
+  {{end}}
+</div>
+{{end}}
+
+{{define "buscar_page"}}
+<section aria-labelledby="search-h1" data-signals:searchQuery="'{{.Search.Query}}'">
+  <h1 id="search-h1" class="section-title" style="font-size: var(--text-2xl); margin-block-end: 0.75rem;">Buscar en TV Azteca En Vivo</h1>
+  <div style="margin-block-end: var(--space-md);">
+    <label class="sr-only" for="global-search">Buscar canales, programas y episodios</label>
+    <input
+      id="global-search"
+      type="search"
+      class="search-input"
+      style="inline-size: min(100%, 34rem);"
+      placeholder="Buscar canales, noticias, Liga MX, novelas..."
+      data-bind:searchQuery
+      data-on:input__debounce.220ms="@get('/sse/search')">
+  </div>
+  {{template "search_results" .Search}}
+</section>
+{{end}}
+
+{{define "error_page"}}
+<h1>No se pudo cargar el contenido</h1>
+{{template "upstream_error" .ErrView}}
+{{end}}

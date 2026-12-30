@@ -1,0 +1,585 @@
+{
+  "generatedAt": "2026-12-06T05:26:33.147Z",
+  "runs": {
+    "live-home-desktop": {
+      "file": "live-home-desktop.json",
+      "requestedUrl": "https://envivo.tvazteca.com/",
+      "mainDocumentUrl": "https://envivo.tvazteca.com/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 60,
+        "accessibility": 85,
+        "bestPractices": 73,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 369,
+        "fcpMs": 1140,
+        "lcpMs": 6496,
+        "tbtMs": 123,
+        "cls": 0.097,
+        "speedIndexMs": 5297,
+        "ttiMs": 9320
+      },
+      "payload": {
+        "totalTransferKB": 6783,
+        "totalRequests": 446,
+        "domains": 41,
+        "jsCount": 251,
+        "jsTransferKB": 3008,
+        "jsDecodedKB": 9855,
+        "cssCount": 27,
+        "cssDecodedKB": 71,
+        "fontCount": 4,
+        "fontTransferKB": 496,
+        "imgCount": 41,
+        "imgTransferKB": 1946
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "list",
+            "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "listitem",
+            "title": "List items (`<li>`) are not contained within `<ul>`, `<ol>` or `<menu>` parent elements.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "17 cookies found"
+          },
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.79,
+            "displayValue": "1.1 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.03,
+            "displayValue": "6.5 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.94,
+            "displayValue": "120 ms"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "score": 0.9,
+            "displayValue": "0.097"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.02,
+            "displayValue": "5.3 s"
+          }
+        ]
+      }
+    },
+    "live-home-mobile": {
+      "file": "live-home-mobile.json",
+      "requestedUrl": "https://envivo.tvazteca.com/",
+      "mainDocumentUrl": "https://envivo.tvazteca.com/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 31,
+        "accessibility": 87,
+        "bestPractices": 73,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 334,
+        "fcpMs": 2398,
+        "lcpMs": 13286,
+        "tbtMs": 953,
+        "cls": 0.209,
+        "speedIndexMs": 16431,
+        "ttiMs": 38605
+      },
+      "payload": {
+        "totalTransferKB": 6325,
+        "totalRequests": 430,
+        "domains": 41,
+        "jsCount": 251,
+        "jsTransferKB": 3007,
+        "jsDecodedKB": 9855,
+        "cssCount": 27,
+        "cssDecodedKB": 71,
+        "fontCount": 4,
+        "fontTransferKB": 496,
+        "imgCount": 28,
+        "imgTransferKB": 1489
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "list",
+            "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "17 cookies found"
+          },
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.71,
+            "displayValue": "2.4 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0,
+            "displayValue": "13.3 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.29,
+            "displayValue": "950 ms"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "score": 0.59,
+            "displayValue": "0.209"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0,
+            "displayValue": "16.4 s"
+          }
+        ]
+      }
+    },
+    "live-epg-desktop": {
+      "file": "live-epg-desktop.json",
+      "requestedUrl": "https://envivo.tvazteca.com/epg",
+      "mainDocumentUrl": "https://envivo.tvazteca.com/epg",
+      "urlMatch": true,
+      "scores": {
+        "performance": 70,
+        "accessibility": 88,
+        "bestPractices": 77,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 296,
+        "fcpMs": 1018,
+        "lcpMs": 4373,
+        "tbtMs": 8,
+        "cls": 0.031,
+        "speedIndexMs": 2832,
+        "ttiMs": 4377
+      },
+      "payload": {
+        "totalTransferKB": 3899,
+        "totalRequests": 194,
+        "domains": 25,
+        "jsCount": 102,
+        "jsTransferKB": 1523,
+        "jsDecodedKB": 5140,
+        "cssCount": 15,
+        "cssDecodedKB": 59,
+        "fontCount": 3,
+        "fontTransferKB": 495,
+        "imgCount": 23,
+        "imgTransferKB": 1440
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "list",
+            "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "listitem",
+            "title": "List items (`<li>`) are not contained within `<ul>`, `<ol>` or `<menu>` parent elements.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "13 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.85,
+            "displayValue": "1.0 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.13,
+            "displayValue": "4.4 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.31,
+            "displayValue": "2.8 s"
+          }
+        ]
+      }
+    },
+    "live-epg-mobile": {
+      "file": "live-epg-mobile.json",
+      "requestedUrl": "https://envivo.tvazteca.com/epg",
+      "mainDocumentUrl": "https://envivo.tvazteca.com/epg",
+      "urlMatch": true,
+      "scores": {
+        "performance": 54,
+        "accessibility": 92,
+        "bestPractices": 77,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 396,
+        "fcpMs": 2226,
+        "lcpMs": 15764,
+        "tbtMs": 447,
+        "cls": 0.004,
+        "speedIndexMs": 7367,
+        "ttiMs": 18159
+      },
+      "payload": {
+        "totalTransferKB": 3676,
+        "totalRequests": 192,
+        "domains": 25,
+        "jsCount": 102,
+        "jsTransferKB": 1523,
+        "jsDecodedKB": 5140,
+        "cssCount": 15,
+        "cssDecodedKB": 59,
+        "fontCount": 2,
+        "fontTransferKB": 332,
+        "imgCount": 22,
+        "imgTransferKB": 1379
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "list",
+            "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "13 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.77,
+            "displayValue": "2.2 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0,
+            "displayValue": "15.8 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.63,
+            "displayValue": "450 ms"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.28,
+            "displayValue": "7.4 s"
+          }
+        ]
+      }
+    },
+    "local-home-desktop": {
+      "file": "local-home-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8085/",
+      "mainDocumentUrl": "http://127.0.0.1:8085/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 3,
+        "fcpMs": 206,
+        "lcpMs": 206,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 392,
+        "ttiMs": 206
+      },
+      "payload": {
+        "totalTransferKB": 1596,
+        "totalRequests": 68,
+        "domains": 3,
+        "jsCount": 2,
+        "jsTransferKB": 16,
+        "jsDecodedKB": 39,
+        "cssCount": 1,
+        "cssDecodedKB": 28,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 61,
+        "imgTransferKB": 1565
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-home-mobile": {
+      "file": "local-home-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8085/",
+      "mainDocumentUrl": "http://127.0.0.1:8085/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 3,
+        "fcpMs": 751,
+        "lcpMs": 751,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 751,
+        "ttiMs": 751
+      },
+      "payload": {
+        "totalTransferKB": 1217,
+        "totalRequests": 59,
+        "domains": 3,
+        "jsCount": 2,
+        "jsTransferKB": 16,
+        "jsDecodedKB": 39,
+        "cssCount": 1,
+        "cssDecodedKB": 28,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 52,
+        "imgTransferKB": 1186
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-epg-desktop": {
+      "file": "local-epg-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8085/epg",
+      "mainDocumentUrl": "http://127.0.0.1:8085/epg",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 204,
+        "lcpMs": 204,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 204,
+        "ttiMs": 204
+      },
+      "payload": {
+        "totalTransferKB": 1351,
+        "totalRequests": 24,
+        "domains": 2,
+        "jsCount": 2,
+        "jsTransferKB": 16,
+        "jsDecodedKB": 39,
+        "cssCount": 1,
+        "cssDecodedKB": 28,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 17,
+        "imgTransferKB": 1322
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-epg-mobile": {
+      "file": "local-epg-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8085/epg",
+      "mainDocumentUrl": "http://127.0.0.1:8085/epg",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 753,
+        "lcpMs": 753,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 753,
+        "ttiMs": 753
+      },
+      "payload": {
+        "totalTransferKB": 1351,
+        "totalRequests": 24,
+        "domains": 2,
+        "jsCount": 2,
+        "jsTransferKB": 16,
+        "jsDecodedKB": 39,
+        "cssCount": 1,
+        "cssDecodedKB": 28,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 17,
+        "imgTransferKB": 1322
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    }
+  }
+}
